@@ -1,0 +1,9 @@
+{
+  "name": "MUKKU AI STUDIO",
+  "short_name": "MUKKU AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b16",
+  "theme_color": "#090b16",
+  "description": "Your creative AI workspace"
+}

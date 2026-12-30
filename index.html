@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b16" />
+  <meta name="description" content="MUKKU AI STUDIO — your creative AI workspace." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <title>MUKKU AI STUDIO</title>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>MUKKU <b>AI STUDIO</b></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-page="home">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-page="chat">✦ <span>AI Chat</span></button>
+      <button class="nav" data-page="image">▧ <span>AI Image</span></button>
+      <button class="nav" data-page="video">▶ <span>AI Video</span></button>
+      <button class="nav" data-page="editor">✎ <span>Photo Editor</span></button>
+      <button class="nav" data-page="audio">♫ <span>Audio Studio</span></button>
+      <button class="nav" data-page="prompts">⌘ <span>Prompt Lab</span></button>
+      <div class="sidebar-bottom"><span class="online-dot"></span> Studio ready<br><small>Connect your provider keys in Vercel</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">CREATIVE WORKSPACE</span><h1 id="page-title">Dashboard</h1></div><div class="top-right"><span class="status"><i></i> API connection via server</span><div class="avatar">MK</div></div></header>
+      <section id="page-home" class="page active">
+        <div class="hero"><div><span class="pill">✦ YOUR CREATIVE AI WORKSPACE</span><h2>Imagine it.<br><em>Create it.</em></h2><p>One studio for ideas, images, conversations and creative workflows.</p><button class="primary" data-go="chat">Start creating <span>→</span></button></div><div class="orb"><div class="orb-inner">✦</div></div></div>
+        <div class="section-head"><div><span class="eyebrow">YOUR TOOLKIT</span><h2>Explore AI tools</h2></div><span class="muted">Choose a workspace</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="chat"><span class="tool-icon purple">✦</span><b>AI Chat</b><small>Ask, write, brainstorm and learn.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="image"><span class="tool-icon pink">▧</span><b>AI Image</b><small>Turn text prompts into images.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="video"><span class="tool-icon blue">▶</span><b>AI Video</b><small>Prepare video prompts and workflows.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="editor"><span class="tool-icon green">✎</span><b>Photo Editor</b><small>Preview and enhance your images.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="audio"><span class="tool-icon orange">♫</span><b>Audio Studio</b><small>Plan voice, music and audio projects.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="prompts"><span class="tool-icon yellow">⌘</span><b>Prompt Lab</b><small>Save and refine creative prompts.</small><span class="card-arrow">↗</span></button>
+        </div>
+        <p class="footnote">AI provider usage may cost money. Free hosting does not mean unlimited free AI generation.</p>
+      </section>
+      <section id="page-chat" class="page">
+        <div class="workspace"><div class="intro"><span class="pill">✦ TEXT ASSISTANT</span><h2>Talk to your AI</h2><p>Ask a question, draft content or brainstorm your next design.</p></div>
+          <div id="chat-log" class="chat-log"><div class="bubble assistant">Namaste! 👋 I'm ready to help. What would you like to create today?</div></div>
+          <form id="chat-form" class="composer"><textarea id="chat-input" rows="3" placeholder="Message MUKKU AI..." required></textarea><button class="primary" type="submit">Send ↑</button></form><div id="chat-status" class="muted tiny">Your API key stays on the server.</div>
+        </div>
+      </section>
+      <section id="page-image" class="page">
+        <div class="workspace"><div class="intro"><span class="pill">▧ IMAGE GENERATION</span><h2>Make an image</h2><p>Describe your idea. The server sends the request to the image model.</p></div>
+          <form id="image-form" class="panel"><label for="image-prompt">Your image prompt</label><textarea id="image-prompt" rows="4" placeholder="A premium cinematic Rajasthani desert landscape at golden hour..." required></textarea><div class="form-row"><label>Size<select id="image-size"><option value="1024x1024">Square · 1024×1024</option><option value="1536x1024">Landscape · 1536×1024</option><option value="1024x1536">Portrait · 1024×1536</option></select></label><button class="primary" type="submit">Generate image ✦</button></div></form>
+          <div id="image-status" class="muted"></div><div id="image-result" class="result"></div>
+        </div>
+      </section>
+      <section id="page-video" class="page"><div class="workspace"><span class="pill">▶ VIDEO WORKSPACE</span><h2>AI Video Studio</h2><p class="muted">Create and refine video prompts here. Video generation is not connected yet; it requires a separate video provider/API.</p><div class="panel"><label for="video-prompt">Video prompt</label><textarea id="video-prompt" rows="5" placeholder="Describe the scene, camera movement, duration and style..."></textarea><button class="secondary" id="copy-video">Copy prompt</button></div></div></section>
+      <section id="page-editor" class="page"><div class="workspace"><span class="pill">✎ PHOTO WORKSPACE</span><h2>Quick Photo Editor</h2><p class="muted">Upload a photo for a local preview and basic adjustments.</p><div class="panel"><input id="photo-file" type="file" accept="image/*"><div id="photo-preview" class="photo-preview">Your photo preview appears here</div><label>Brightness <input id="brightness" type="range" min="50" max="150" value="100"></label><label>Contrast <input id="contrast" type="range" min="50" max="150" value="100"></label><button class="secondary" id="download-photo">Download edited preview</button></div></div></section>
+      <section id="page-audio" class="page"><div class="workspace"><span class="pill">♫ AUDIO WORKSPACE</span><h2>Audio Studio</h2><p class="muted">Prepare voiceover, music and sound-design ideas. Audio generation needs a separate provider connection.</p><div class="panel"><label for="audio-idea">Audio brief</label><textarea id="audio-idea" rows="5" placeholder="Describe the voice, language, mood and duration..."></textarea><button class="secondary" id="copy-audio">Copy audio brief</button></div></div></section>
+      <section id="page-prompts" class="page"><div class="workspace"><span class="pill">⌘ PROMPT LIBRARY</span><h2>Prompt Lab</h2><p class="muted">Build a reusable prompt for your next creative project.</p><div class="panel"><label for="prompt-subject">Subject</label><input id="prompt-subject" placeholder="e.g. Rajasthani wedding album"><label for="prompt-style">Style</label><input id="prompt-style" placeholder="e.g. premium cinematic, photorealistic"><label for="prompt-details">Important details</label><textarea id="prompt-details" rows="4" placeholder="Composition, lighting, colors, aspect ratio..."></textarea><button class="primary" id="build-prompt">Build prompt ✦</button><textarea id="prompt-output" rows="5" placeholder="Your prompt will appear here"></textarea><button class="secondary" id="copy-prompt">Copy prompt</button></div></div></section>
+      <footer>© 2026 MUKKU AI STUDIO · Made for creators</footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body></html>
